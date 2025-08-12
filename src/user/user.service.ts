@@ -30,6 +30,7 @@ export class UserService {
       id: uuidv4(),
       name: createUserDto.name,
       rfidId: createUserDto.rfidId,
+      createdAt: new Date(),
     });
     return this.userRepository.save(user);
   }

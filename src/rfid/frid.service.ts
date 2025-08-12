@@ -26,9 +26,12 @@ export class RfidService {
   }
 
   async create(createRfidDto: CreateRfidDto): Promise<Rfid> {
+    
+
     const rfid = this.rfidRepository.create({
       id: uuidv4(),
       uuidCard: createRfidDto.uuidCard,
+      createdAt: new Date(),
     });
     return this.rfidRepository.save(rfid);
   }
